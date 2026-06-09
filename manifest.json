@@ -1,0 +1,46 @@
+{
+    "manifest_version": 3,
+    "name": "DART Disclosure AI Analyzer",
+    "version": "1.0",
+    "description": "Analyzes DART corporate disclosures using AI.",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "webNavigation"
+    ],
+    "background": {
+        "service_worker": "scripts/background.js"
+    },
+    "options_page": "pages/options.html",
+    "action": {
+        "default_popup": "pages/popup.html"
+    },
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://localhost:3000 https: blob:; frame-src 'self' https:;"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://dart.fss.or.kr/*",
+                "*://finance.naver.com/item/*"
+            ],
+            "js": [
+                "scripts/content.js"
+            ],
+            "css": [
+                "scripts/content.css"
+            ],
+            "all_frames": true
+        }
+    ],
+    "host_permissions": [
+        "https://opendart.fss.or.kr/*",
+        "https://generativelanguage.googleapis.com/*",
+        "https://*.portone.io/*",
+        "https://*.iamport.kr/*",
+        "https://*.supabase.co/*",
+        "http://localhost:3000/*",
+        "https://finance.naver.com/*"
+    ]
+}

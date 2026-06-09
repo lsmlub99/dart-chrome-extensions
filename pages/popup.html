@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --premium: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+
+        body {
+            width: 280px;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            margin: 0;
+            background: white;
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .usage-card {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .count {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .progress-bg {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            background: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-premium {
+            background: var(--premium);
+            color: white;
+            margin-top: 8px;
+        }
+
+        #status-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <span class="logo">🚀 DART AI</span>
+    </div>
+
+    <div id="logged-in" style="display:none;">
+        <div class="usage-card">
+            <div class="label">잔여 분석권</div>
+            <div id="usage-count" class="count">- 회</div>
+            <div class="progress-bg">
+                <div id="usage-fill" class="progress-fill"></div>
+            </div>
+        </div>
+        <button id="btn-options" class="btn">분석권 구매 및 설정</button>
+    </div>
+
+    <div id="logged-out">
+        <p style="font-size:0.9rem; color:var(--text-sub); text-align:center;">로그인이 필요합니다.</p>
+        <button id="btn-login-page" class="btn btn-premium">로그인하러 가기</button>
+    </div>
+
+    <div id="status-text"></div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
